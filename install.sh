@@ -22,6 +22,7 @@ ITEMS=(
   quickshell
   swayimg
   pipewire
+  wireplumber
   helide-browser-flags.conf
   mimeapps.list
   user-dirs.dirs
