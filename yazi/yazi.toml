@@ -26,6 +26,7 @@ appimage = [
 [open]
 prepend_rules = [
     { mime = "text/*", use = "edit" },
+    { url = "*.[sS][hH]", use = "edit" },
     { mime = "video/*", use = "video" },
     { url = "*.[mM][pP]4", use = "video" },
     { url = "*.[mM][kK][vV]", use = "video" },

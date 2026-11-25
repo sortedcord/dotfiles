@@ -1,4 +1,5 @@
 [mgr]
 prepend_keymap = [
     { on = [ "g", "p" ], run = "cd ~/Projects", desc = "Go to ~/Projects" },
+    { on = "o", run = "plugin shell-exec", desc = "Run shell scripts, open others" },
 ]
