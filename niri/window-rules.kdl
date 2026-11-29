@@ -79,3 +79,10 @@ window-rule {
     match app-id="^helide$"
     on-xdg-activate "focus"
 }
+
+// Undertale (GameMaker runner under XWayland) always opens fullscreen.
+window-rule {
+    match app-id=r#"^runner$"#
+    match title=r#"^UNDERTALE$"#
+    open-fullscreen true
+}
