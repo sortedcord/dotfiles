@@ -37,3 +37,12 @@ for _, mode in ipairs({ swayimg.viewer, swayimg.slideshow, swayimg.gallery }) do
     swayimg.exit()
   end)
 end
+
+-- Left/Right arrows browse images in the viewer (overrides default view panning).
+swayimg.viewer.on_key("left", function()
+  swayimg.viewer.open("prev")
+end)
+
+swayimg.viewer.on_key("right", function()
+  swayimg.viewer.open("next")
+end)
