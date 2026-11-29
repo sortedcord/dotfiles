@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Event-driven AC/video and battery/static wallpaper controller.
+"""Event-driven video wallpaper controller for the performance power profile.
 
-Requires python-gobject (Gio), UPower, mpvpaper, swaybg and ffmpeg.
+Requires python-gobject (Gio), power-profiles-daemon, mpvpaper, swaybg and ffmpeg.
 GDM is intentionally independent of this program.
 """
 
@@ -23,7 +23,7 @@ STATE = HOME / ".local/state/niri-power-wallpaper"
 RUNTIME = Path(os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}"))
 VIDEO = HOME / "Pictures/Wallpapers/forgotten-man-deltarune-wedgewood-1920x1200.mp4"
 FALLBACK = HOME / "Pictures/Wallpapers/xiaomi.jpg"
-FRAME = STATE / "unplug-frame.png"
+FRAME = STATE / "unplug-frame.png"  # Keep the existing saved frame across upgrades.
 RESUME = STATE / "resume-position"
 SOCKET = RUNTIME / "niri-wallpaper-mpv.sock"
 LOG = logging.getLogger("niri-power-wallpaper")
@@ -92,7 +92,7 @@ class Wallpaper:
     def __init__(self):
         self.loop = asyncio.get_running_loop()
         self.changed = asyncio.Event()
-        self.online = None
+        self.dynamic = None
         self.stopping = False
         self.failure = None
         self.player = None
@@ -102,10 +102,12 @@ class Wallpaper:
         self.screenshot_supported = True
         self.watchers = set()
 
-    def power_changed(self, online):
-        if online != self.online:
-            self.online = online
-            LOG.info("external power %s", "connected" if online else "disconnected")
+    def profile_changed(self, profile):
+        dynamic = profile == "performance"
+        if dynamic != self.dynamic:
+            self.dynamic = dynamic
+            LOG.info("power profile %s: selecting %s wallpaper",
+                     profile or "unavailable", "video" if dynamic else "static")
             self.changed.set()
 
     def stop(self):
@@ -199,10 +201,10 @@ class Wallpaper:
     async def capture_frame(self):
         if self.player is None or self.player.returncode is not None:
             return
-        # A power change can cancel capture after pausing. Restart from the
-        # saved position on AC instead of mistaking that paused player for ready.
+        # A profile change can cancel capture after pausing. Restart from the
+        # saved position instead of mistaking that paused player for ready.
         self.video_ready = False
-        temporary = FRAME.with_name("unplug-frame.tmp.png")
+        temporary = FRAME.with_suffix(".tmp.png")
         temporary.unlink(missing_ok=True)
         try:
             async with IPC() as ipc:
@@ -236,14 +238,14 @@ class Wallpaper:
             temporary.replace(FRAME)
             # Force replacement if an older frame is currently displayed.
             self.static_image = None
-            LOG.info("saved battery wallpaper and resume position at %.3fs", position)
+            LOG.info("saved static wallpaper and resume position at %.3fs", position)
         except (OSError, RuntimeError, ValueError, TimeoutError) as error:
             LOG.warning("capture failed; retaining previous frame: %s", error)
         finally:
             temporary.unlink(missing_ok=True)
 
     async def reconcile(self):
-        if self.online:
+        if self.dynamic:
             if self.player is None or self.player.returncode is not None or not self.video_ready:
                 try:
                     await self.start_player()
@@ -263,7 +265,7 @@ class Wallpaper:
         retry_delay = 2
         try:
             while not self.stopping:
-                if self.online is None:
+                if self.dynamic is None:
                     self.changed.clear()
                     await self.changed.wait()
                     continue
@@ -306,20 +308,20 @@ class Wallpaper:
             raise RuntimeError(self.failure)
 
 
-def monitor_power(controller):
+def monitor_profile(controller):
     """Gio dispatches D-Bus events in its own blocking GLib loop, not a poll loop."""
     try:
+        service = "org.freedesktop.UPower.PowerProfiles"
         proxy = Gio.DBusProxy.new_for_bus_sync(
             Gio.BusType.SYSTEM, Gio.DBusProxyFlags.GET_INVALIDATED_PROPERTIES,
-            None, "org.freedesktop.UPower", "/org/freedesktop/UPower",
-            "org.freedesktop.UPower", None,
+            None, service, "/org/freedesktop/UPower/PowerProfiles", service, None,
         )
 
         def publish(*_):
-            battery = proxy.get_cached_property("OnBattery")
-            # Fail safe during UPower restarts or missing properties.
-            online = bool(proxy.get_name_owner() and battery is not None and not battery.unpack())
-            controller.loop.call_soon_threadsafe(controller.power_changed, online)
+            active = proxy.get_cached_property("ActiveProfile")
+            # Use the static wallpaper during daemon restarts or missing properties.
+            profile = active.unpack() if proxy.get_name_owner() and active is not None else None
+            controller.loop.call_soon_threadsafe(controller.profile_changed, profile)
 
         proxy.connect("g-properties-changed", publish)
         proxy.connect("notify::g-name-owner", publish)
@@ -338,7 +340,7 @@ async def main():
     controller = Wallpaper()
     for sig in (signal.SIGTERM, signal.SIGINT):
         controller.loop.add_signal_handler(sig, controller.stop)
-    threading.Thread(target=monitor_power, args=(controller,), daemon=True).start()
+    threading.Thread(target=monitor_profile, args=(controller,), daemon=True).start()
     await controller.run()
 
 

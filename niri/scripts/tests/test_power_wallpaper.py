@@ -86,15 +86,20 @@ class IPCTests(unittest.IsolatedAsyncioTestCase):
 
 
 class ControllerTests(unittest.IsolatedAsyncioTestCase):
-    async def test_power_notification_is_deduplicated(self):
+    async def test_only_performance_enables_video(self):
         controller = wallpaper.Wallpaper()
-        controller.power_changed(False)
-        self.assertTrue(controller.changed.is_set())
-        controller.changed.clear()
-        controller.power_changed(False)
-        self.assertFalse(controller.changed.is_set())
-        controller.power_changed(True)
-        self.assertTrue(controller.changed.is_set())
+        for profile, dynamic, changed in (
+            ("balanced", False, True),
+            ("power-saver", False, False),
+            ("performance", True, True),
+            ("performance", True, False),
+            (None, False, True),
+        ):
+            with self.subTest(profile=profile):
+                controller.changed.clear()
+                controller.profile_changed(profile)
+                self.assertIs(controller.dynamic, dynamic)
+                self.assertEqual(controller.changed.is_set(), changed)
 
     async def test_owned_static_is_not_duplicated(self):
         controller = wallpaper.Wallpaper()
@@ -111,7 +116,7 @@ class ControllerTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_player_start_failure_keeps_static(self):
         controller = wallpaper.Wallpaper()
-        controller.online = True
+        controller.profile_changed("performance")
         controller.start_player = AsyncMock(side_effect=RuntimeError("failed"))
         controller.stop_player = AsyncMock()
         controller.show_static = AsyncMock()
@@ -120,9 +125,9 @@ class ControllerTests(unittest.IsolatedAsyncioTestCase):
         controller.stop_player.assert_awaited_once()
         controller.show_static.assert_awaited_once()
 
-    async def test_battery_stops_video_even_if_static_fails(self):
+    async def test_non_performance_stops_video_even_if_static_fails(self):
         controller = wallpaper.Wallpaper()
-        controller.online = False
+        controller.profile_changed("balanced")
         controller.capture_frame = AsyncMock()
         controller.show_static = AsyncMock(side_effect=RuntimeError("failed"))
         controller.stop_player = AsyncMock()
@@ -157,30 +162,30 @@ class ControllerTests(unittest.IsolatedAsyncioTestCase):
                 await task
         self.assertFalse(controller.video_ready)
 
-    async def test_power_change_interrupts_transition_and_shutdown_cleans_up(self):
+    async def test_profile_change_interrupts_transition_and_shutdown_cleans_up(self):
         controller = wallpaper.Wallpaper()
         started = asyncio.Event()
         interrupted = asyncio.Event()
-        offline = asyncio.Event()
+        static = asyncio.Event()
 
         async def reconcile():
-            if controller.online:
+            if controller.dynamic:
                 started.set()
                 try:
                     await asyncio.Event().wait()
                 finally:
                     interrupted.set()
             else:
-                offline.set()
+                static.set()
 
         controller.reconcile = reconcile
         controller.stop_player = AsyncMock()
         controller.stop_static = AsyncMock()
-        controller.power_changed(True)
+        controller.profile_changed("performance")
         task = asyncio.create_task(controller.run())
         await asyncio.wait_for(started.wait(), 1)
-        controller.power_changed(False)
-        await asyncio.wait_for(offline.wait(), 1)
+        controller.profile_changed("power-saver")
+        await asyncio.wait_for(static.wait(), 1)
         self.assertTrue(interrupted.is_set())
         controller.stop()
         await asyncio.wait_for(task, 1)
@@ -198,7 +203,7 @@ class ControllerTests(unittest.IsolatedAsyncioTestCase):
         controller.reconcile = AsyncMock(side_effect=reconcile)
         controller.stop_player = AsyncMock()
         controller.stop_static = AsyncMock()
-        controller.power_changed(True)
+        controller.profile_changed("performance")
         task = asyncio.create_task(controller.run())
         try:
             await asyncio.wait_for(failed.wait(), 1)
