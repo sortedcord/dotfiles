@@ -32,6 +32,9 @@ input {
     // Omitting settings disables them, or leaves them at their default values.
     // All commented-out settings here are examples, not defaults.
     touchpad {
+        hot-edges {
+            left "volume"
+        }
         // off
         tap
         // dwt
