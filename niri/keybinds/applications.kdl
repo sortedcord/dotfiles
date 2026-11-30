@@ -3,6 +3,7 @@ binds {
     Mod+Shift+Return hotkey-overlay-title="Open Zellij in Kitty" { spawn "kitty" "zellij"; }
 
     Alt+Shift+A repeat=false hotkey-overlay-title="Audio: Copilot+A" { spawn "quickshell" "ipc" "call" "launcher" "audio"; }
+    Alt+Shift+M repeat=false hotkey-overlay-title="Media player: Copilot+M" { spawn "quickshell" "ipc" "call" "launcher" "media"; }
     Alt+Shift+E repeat=false hotkey-overlay-title="Power Profile: Copilot+E" { spawn "quickshell" "ipc" "call" "launcher" "power"; }
     Alt+Shift+P repeat=false hotkey-overlay-title="Display Layout: Copilot+P" { spawn "quickshell" "ipc" "call" "launcher" "display"; }
     Alt+Shift+W repeat=false hotkey-overlay-title="Wi-Fi: Copilot+W" { spawn "quickshell" "ipc" "call" "launcher" "wifi"; }
