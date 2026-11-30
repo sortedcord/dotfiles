@@ -23,6 +23,10 @@ appimage = [
     { run = "chmod +x %s && %s", desc = "Run AppImage", orphan = true, for = "linux" },
 ]
 
+wordcraft = [
+    { run = "env WORDCRAFT_WAYLAND=1 wordcraft %s", desc = "Open with WordCraft", orphan = true, for = "linux" },
+]
+
 [open]
 prepend_rules = [
     { mime = "text/*", use = "edit" },
@@ -49,8 +53,12 @@ prepend_rules = [
     { url = "*.[sS][vV][gG]", use = "xdg" },
     { url = "*.[pP][dD][fF]", use = "xdg" },
     { url = "*.[eE][pP][uU][bB]", use = "xdg" },
-    { url = "*.[dD][oO][cC]", use = "xdg" },
-    { url = "*.[dD][oO][cC][xX]", use = "xdg" },
+    { url = "*.[dD][oO][cC]", use = "wordcraft" },
+    { url = "*.[dD][oO][cC][xX]", use = "wordcraft" },
+    { url = "*.[dD][oO][cC][mM]", use = "wordcraft" },
+    { url = "*.[dD][oO][tT]", use = "wordcraft" },
+    { url = "*.[dD][oO][tT][xX]", use = "wordcraft" },
+    { url = "*.[dD][oO][tT][mM]", use = "wordcraft" },
     { url = "*.[xX][lL][sS]", use = "xdg" },
     { url = "*.[xX][lL][sS][xX]", use = "xdg" },
     { url = "*.[pP][pP][tT]", use = "xdg" },
