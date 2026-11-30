@@ -101,9 +101,6 @@ if [ "$INSTALL_SYSTEM" -eq 1 ]; then
     99-battery.conf:/etc/sysctl.d
     snd-hda-intel-power.conf:/etc/modprobe.d
     90-pci-runtime-pm.rules:/etc/udev/rules.d
-    91-motobook-psr.rules:/etc/udev/rules.d
-    motobook-psr:/usr/local/bin
-    motobook-psr.service:/etc/systemd/system
   )
   power_changed=0
   for power_entry in "${POWER_FILES[@]}"; do
