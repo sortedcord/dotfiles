@@ -8,6 +8,7 @@ binds {
     Alt+Shift+W repeat=false hotkey-overlay-title="Wi-Fi: Copilot+W" { spawn "quickshell" "ipc" "call" "launcher" "wifi"; }
     Alt+Shift+B repeat=false hotkey-overlay-title="Bluetooth: Copilot+B" { spawn "quickshell" "ipc" "call" "launcher" "bluetooth"; }
     Alt+Shift+R repeat=false hotkey-overlay-title="Camera: Copilot+R" { spawn "quickshell" "ipc" "call" "launcher" "camera"; }
+    Alt+Shift+G repeat=false hotkey-overlay-title="Niriplay: Copilot+G" { spawn "niriplay"; }
     Alt+Shift+V repeat=false hotkey-overlay-title="Voice reply (toggle dictation to pi): Copilot+V" { spawn "/home/sortedcord/Projects/stt_daemon/sttctl" "toggle"; }
     Mod+Period hotkey-overlay-title="Emoji Picker: Emote" { spawn "sh" "-c" "cd $HOME/Applications/emote && exec pipenv run start"; }
     Mod+Space repeat=false hotkey-overlay-title="Launcher: hyprbeam" { spawn "quickshell" "ipc" "call" "launcher" "hyprbeam"; }
