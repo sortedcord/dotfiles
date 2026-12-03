@@ -67,7 +67,7 @@ done
 # Existing files there are renamed to <name>.old first, like the user items above.
 # Every file in KEYD_FILES is linked into /etc/keyd.
 if [ "$INSTALL_SYSTEM" -eq 1 ]; then
-  KEYD_FILES=(default.conf rkn80.conf)
+  KEYD_FILES=(default.conf rkn80.conf toadone.conf)
   keyd_changed=0
   for keyd_name in "${KEYD_FILES[@]}"; do
     keyd_src="$DOTFILES/keyd/$keyd_name"
