@@ -86,3 +86,9 @@ window-rule {
     match title=r#"^UNDERTALE$"#
     open-fullscreen true
 }
+
+// Keep the pointer in SUPERHOT under XWayland without Gamescope.
+window-rule {
+    match app-id=r#"^SUPERHOT\.x86_64$"#
+    confine-pointer true
+}
