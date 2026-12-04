@@ -111,9 +111,9 @@ touchpad-gesture fingers=4 modifiers="any" {
 // The built-in laptop monitor is usually called "eDP-1".
 // Find more information on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Outputs
-// Main display: Acer EK241Y E on HDMI. The laptop stays to its right.
-output "HDMI-A-1" {
-    mode "1920x1080@100.000"
+// Main display: Acer EK241Y E on DisplayPort.
+output "DP-1" {
+    mode "1920x1080@100.054"
     scale 1
     position x=0 y=0
     focus-at-startup
