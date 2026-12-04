@@ -119,6 +119,13 @@ output "DP-1" {
     focus-at-startup
 }
 
+output "DP-2" {
+    mode "1920x1080@100.054"
+    scale 1
+    position x=0 y=0
+    focus-at-startup
+}
+
 // Remember to uncomment the node by removing "/-"!
 /-output "eDP-1" {
     // Uncomment this line to disable this output.
