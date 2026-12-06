@@ -8,7 +8,7 @@ video = [
 ]
 
 audio = [
-    { run = "mpv --no-video %s", desc = "Play with mpv", orphan = true, for = "linux" },
+    { run = "mpv --force-window=yes %s", desc = "Play with mpv", orphan = true, for = "linux" },
 ]
 
 xdg = [
