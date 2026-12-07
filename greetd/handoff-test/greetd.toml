@@ -1,0 +1,10 @@
+[terminal]
+vt = 1
+
+[general]
+source_profile = false
+
+[default_session]
+command = "/usr/bin/systemd-cat --identifier=wedgewood-handoff /usr/bin/env NIRI_RETAIN_LOGIN_SCANOUT=1 /usr/local/libexec/niri-handoff-test -c /etc/greetd/niri.kdl -- /etc/greetd/run-wedgewood-greeter"
+user = "greeter"
+service = "greetd-greeter"

@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+if /usr/bin/grep -Eq '(^| )wedgewood\.handoff=1( |$)' /proc/cmdline; then
+    exec /usr/bin/greetd --config /etc/greetd/wedgewood-handoff-test.toml
+fi
+exec /usr/bin/greetd

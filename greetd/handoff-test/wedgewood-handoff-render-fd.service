@@ -1,0 +1,13 @@
+[Unit]
+Description=Keep the render node open during the native login handoff test
+ConditionKernelCommandLine=wedgewood.handoff=1
+After=dev-dri-renderD128.device
+ConditionPathExists=/dev/dri/renderD128
+
+[Service]
+Type=exec
+# A render-node FD keeps the GPU open between compositors but cannot get DRM master.
+User=greeter
+SupplementaryGroups=render
+ExecStart=/usr/bin/sh -c 'exec /usr/bin/sleep infinity </dev/dri/renderD128'
+NoNewPrivileges=yes
