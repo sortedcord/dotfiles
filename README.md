@@ -14,6 +14,7 @@ My personal configs for Arch Linux: niri, kitty, mako, yazi, zellij, Neovim, qui
 
 - **Howdy (Moto):** https://github.com/sortedcord/howdy-moto
 - **Touchpad enhancements:** https://github.com/sortedcord/touchpad-enhancements
+- **greetd:** `greetd/config.toml` selects [Wedgewood Access](https://github.com/Wedgewood-shell/lockscreen) as the graphical greeter. After installing Wedgewood Access, deploy this file with `sudo install -o root -g root -m 0644 greetd/config.toml /etc/greetd/config.toml`. It is intentionally not symlinked or deployed by `install.sh`, since greetd reads it as root.
 - **keyd:** key remapping config in `keyd/`. The installer links `default.conf`, `rkn80.conf`, and `toadone.conf` into `/etc/keyd/` (uses `sudo`). Reload with `sudo keyd reload`.
 
 - **Power tuning:** files in `power/` are linked into the system config directories by `install.sh` (uses `sudo`): `99-battery.conf` to `/etc/sysctl.d/`, `snd-hda-intel-power.conf` to `/etc/modprobe.d/`, and `90-pci-runtime-pm.rules` to `/etc/udev/rules.d/`. They take effect on reboot, or immediately with `sudo sysctl --system && sudo udevadm control --reload && sudo udevadm trigger --subsystem-match=pci --action=add`.
