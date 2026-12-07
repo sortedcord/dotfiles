@@ -1,0 +1,15 @@
+// Only the greeter uses this config; niri-session loads the normal user config.
+output "eDP-1" {
+    focus-at-startup
+}
+output "HDMI-A-1" { off; }
+output "DP-1" { off; }
+output "DP-2" { off; }
+
+window-rule {
+    match app-id=r#"^org\.wedgewood\.Access\.Greeter$"#
+    open-on-output "eDP-1"
+    open-fullscreen true
+}
+
+binds {}

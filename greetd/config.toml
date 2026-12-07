@@ -1,6 +1,9 @@
 [terminal]
 vt = 1
 
+[general]
+source_profile = false
+
 [default_session]
-command = "/usr/local/bin/wedgewood-greeter"
+command = "/usr/bin/systemd-cat --identifier=wedgewood-greeter /usr/bin/niri -c /etc/greetd/niri.kdl -- /etc/greetd/run-wedgewood-greeter"
 user = "greeter"

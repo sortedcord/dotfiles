@@ -1,0 +1,4 @@
+#!/bin/sh
+# Run as Niri's greeter child. Niri itself does not exit when the child exits.
+/usr/local/bin/wedgewood-greeter-ui
+exec /usr/bin/niri msg action quit --skip-confirmation
