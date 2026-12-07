@@ -1,11 +1,19 @@
 #!/bin/sh
 # Never touch serial consoles or pseudo-terminals.
-IFS= read -r vt </sys/class/tty/tty0/active || exit 0
+case "${1:-}" in
+    --hide-cursor) [ "$#" -eq 2 ] || exit 2; vt=$2 ;;
+    '') IFS= read -r vt </sys/class/tty/tty0/active || exit 0 ;;
+    *) exit 2 ;;
+esac
 case "$vt" in
     tty[0-9]*) case "${vt#tty}" in *[!0-9]*) exit 0 ;; esac ;;
     *) exit 0 ;;
 esac
 console=/dev/$vt
 [ -c "$console" ] || exit 0
+if [ "${1:-}" = --hide-cursor ]; then
+    printf '\033[?25l' >"$console"
+    exit $?
+fi
 printf '\033[?25l\033[0m\033[2J\033[H' >"$console"
 TERM=linux /usr/bin/setterm --blank=force <"$console" >"$console" 2>/dev/null || :
