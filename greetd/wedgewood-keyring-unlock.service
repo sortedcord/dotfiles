@@ -1,0 +1,8 @@
+[Unit]
+Description=Unlock the login keyring after Wedgewood sign-in
+
+[Service]
+Type=oneshot
+Environment=PAM_SERVICE=greetd PAM_TYPE=open_session PAM_USER=sortedcord
+ExecStart=/usr/local/sbin/howdy-keyring-session
+TimeoutStartSec=12s

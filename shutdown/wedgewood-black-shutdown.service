@@ -1,0 +1,16 @@
+[Unit]
+Description=Keep the local console black during final shutdown
+DefaultDependencies=no
+RefuseManualStart=yes
+After=shutdown.target
+Before=final.target
+
+[Service]
+Type=oneshot
+TimeoutStartSec=3s
+# Suppress the console copy only. Do not change the hardware watchdog policy.
+ExecStart=-/usr/bin/dmesg --console-off
+ExecStart=/usr/local/libexec/wedgewood-blank-console
+
+[Install]
+WantedBy=final.target

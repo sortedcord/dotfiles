@@ -12,4 +12,12 @@ window-rule {
     open-fullscreen true
 }
 
+hotkey-overlay {
+    skip-at-startup
+}
+
+xwayland-satellite {
+    off
+}
+
 binds {}
