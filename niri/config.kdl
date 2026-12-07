@@ -356,7 +356,7 @@ environment {
     // unlock the login keyring after authenticating.
     WEDGEWOOD_LIVE_WALLPAPER "1"
     WEDGEWOOD_WALLPAPERCTL "/home/sortedcord/Projects/niri-wallpaper-renderer/wallpaperctl"
-    WEDGEWOOD_UNLOCK_COMMAND "systemctl start --no-block wedgewood-keyring-unlock.service"
+    WEDGEWOOD_UNLOCK_COMMAND "systemctl start wedgewood-keyring-unlock.service"
 }
 
 // Polkit authentication agent (password/Howdy prompts, Bitwarden biometrics).

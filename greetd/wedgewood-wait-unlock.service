@@ -1,0 +1,12 @@
+[Unit]
+Description=Wait until the Wedgewood boot lock is released
+Documentation=https://github.com/Wedgewood-shell/lockscreen
+# Ordered before app-*.service (XDG autostart) by app-.service.d/50-wedgewood-wait-unlock.conf,
+# so session apps start after you sign in (and after the keyring is unlocked), not beneath
+# the boot lock. Sessions that did not start locked pass straight through.
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c 'while /usr/local/bin/wedgewood-boot-locked; do sleep 0.25; done'
+TimeoutStartSec=infinity
