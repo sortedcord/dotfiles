@@ -8,5 +8,5 @@ Documentation=https://github.com/Wedgewood-shell/lockscreen
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-ExecStart=/bin/sh -c 'while /usr/local/bin/wedgewood-boot-locked; do sleep 0.25; done'
+ExecStart=/bin/sh -c 'while /usr/local/bin/wedgewood-boot-locked --pending; do sleep 0.25; done'
 TimeoutStartSec=infinity
