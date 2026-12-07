@@ -349,6 +349,12 @@ spawn-at-startup "/home/sortedcord/.config/niri/scripts/start-wallpaper"
 // Does nothing for sessions started from the greeter.
 spawn-at-startup "/usr/local/bin/wedgewood-lock" "--startup"
 
+// [niri fork] Lock before every sleep, so waking always shows the lock screen. With the
+// lid closed it locks at once; otherwise the desktop zooms and fades as the screen fades to
+// black, and the lock screen appears on waking. (Closing the lid while docked does not sleep,
+// so it does not lock.)
+lock-before-sleep "/usr/local/bin/wedgewood-lock"
+
 // Expose user-local Qt6 style plugins (used by qBittorrent's translucent Wedgewood style).
 environment {
     QT_PLUGIN_PATH "/home/sortedcord/.local/lib/qt6/plugins"
