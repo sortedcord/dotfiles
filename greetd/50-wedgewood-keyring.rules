@@ -1,0 +1,11 @@
+// Let the Wedgewood lock screen, running as sortedcord in the active local session,
+// unlock the login keyring after it authenticates. The rule cannot verify that the lock
+// screen authenticated: any process of this user in that session can trigger it.
+polkit.addRule(function (action, subject) {
+    if (action.id == "org.freedesktop.systemd1.manage-units" &&
+        action.lookup("unit") == "wedgewood-keyring-unlock.service" &&
+        action.lookup("verb") == "start" &&
+        subject.user == "sortedcord" && subject.local && subject.active) {
+        return polkit.Result.YES;
+    }
+});

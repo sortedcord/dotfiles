@@ -1,0 +1,8 @@
+#!/bin/sh
+# Called as root from greetd's open_session (pam_exec). Unlock the login keyring only for
+# logins that authenticated in the greeter: greetd's initial (boot-lock) session runs this
+# stack without authentication, and the lock screen unlocks the keyring after its own
+# authentication instead. Only greetd's greeter supplies WEDGEWOOD_AUTHENTICATED.
+[ "${PAM_TYPE:-}" = open_session ] || exit 0
+[ "${WEDGEWOOD_AUTHENTICATED:-}" = 1 ] || exit 0
+exec /usr/bin/systemctl --no-block start wedgewood-keyring-unlock.service

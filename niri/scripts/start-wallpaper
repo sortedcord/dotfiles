@@ -1,0 +1,26 @@
+#!/bin/sh
+# Start Crystallize for this Niri session. When this Niri instance started locked
+# (boot lock), start in Lock mode and return to Normal once the boot lock is released.
+set -u
+ctl=/home/sortedcord/Projects/niri-wallpaper-renderer/wallpaperctl
+ack="${XDG_RUNTIME_DIR:-/nonexistent}/niri-started-locked"
+
+boot_locked() {
+    pid=${NIRI_SOCKET%.sock}
+    pid=${pid##*.}
+    started=
+    [ -r "$ack" ] && IFS= read -r started < "$ack"
+    [ -n "$started" ] && [ "$started" = "$pid" ]
+}
+
+if ! boot_locked; then
+    exec "$ctl" set crystallize
+fi
+
+"$ctl" set crystallize --lock-mode || exit
+# The locker also sends "unlock" on success; this covers an unlock that finished before
+# the wallpaper was ready to receive it. wedgewood-lock removes the ack after unlocking.
+while [ -e "$ack" ]; do
+    sleep 0.5
+done
+exec "$ctl" unlock

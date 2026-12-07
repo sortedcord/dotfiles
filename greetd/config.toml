@@ -8,3 +8,9 @@ source_profile = false
 command = "/usr/bin/systemd-cat --identifier=wedgewood-greeter /usr/bin/niri -c /etc/greetd/niri.kdl -- /etc/greetd/run-wedgewood-greeter"
 user = "greeter"
 service = "greetd-greeter"
+
+# First start after boot: log in already locked; the Wedgewood lock screen authenticates.
+# wedgewood-session refuses (falling back to the greeter) unless Niri can start locked.
+[initial_session]
+command = "/usr/local/bin/wedgewood-session --locked"
+user = "sortedcord"

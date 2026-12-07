@@ -1,7 +1,9 @@
 binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
     XF86PowerOff repeat=false allow-when-locked=false hotkey-overlay-title="Power Menu" { spawn "quickshell" "ipc" "call" "launcher" "session"; }
-    Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
+    // Also allowed while locked: restarts the lock screen if it died (a second
+    // instance exits immediately while one is running).
+    Super+Alt+L allow-when-locked=true hotkey-overlay-title="Lock the Screen" { spawn "/usr/local/bin/wedgewood-lock"; }
     Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
 
     Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
