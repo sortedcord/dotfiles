@@ -5,15 +5,7 @@ set -u
 ctl=/home/sortedcord/Projects/niri-wallpaper-renderer/wallpaperctl
 ack="${XDG_RUNTIME_DIR:-/nonexistent}/niri-started-locked"
 
-boot_locked() {
-    pid=${NIRI_SOCKET%.sock}
-    pid=${pid##*.}
-    started=
-    [ -r "$ack" ] && IFS= read -r started < "$ack"
-    [ -n "$started" ] && [ "$started" = "$pid" ]
-}
-
-if ! boot_locked; then
+if ! /usr/local/bin/wedgewood-boot-locked; then
     exec "$ctl" set crystallize
 fi
 
