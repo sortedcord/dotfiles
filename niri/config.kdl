@@ -356,6 +356,9 @@ spawn-at-startup "/usr/local/bin/wedgewood-lock" "--startup"
 // black, and the lock screen appears on waking. (Closing the lid while docked does not sleep,
 // so it does not lock.)
 lock-before-sleep "/usr/local/bin/wedgewood-lock"
+// The shell's lock screen animates itself (its island morphs into the unlock dialog), so
+// show it at once rather than fading it in.
+skip-lock-surface-fade
 
 // Expose user-local Qt6 style plugins (used by qBittorrent's translucent Wedgewood style).
 environment {
@@ -458,6 +461,14 @@ layer-rule {
 
     show-under-lock-screen true
     idle-when-hidden true
+}
+
+// While unlocking, the shell's copy of its island stays put above the desktop zooming back
+// in, until the bar shows its own island in the same place.
+layer-rule {
+    match namespace="^island-handoff$"
+
+    skip-lock-transition true
 }
 
 include "keybinds/applications.kdl"
