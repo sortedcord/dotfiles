@@ -227,9 +227,12 @@ layout {
     // `draw-border-with-background`.
 
     // You can change how the focus ring looks.
+    // Terminal frame (matches quickshell components/Frame.qml): a 1 px color8 rule on every
+    // window (the border below) and highlight corner brackets on the focused one, so the
+    // focus ring is off.
     focus-ring {
         // Uncomment this line to disable the focus ring.
-        // off
+        off
 
         // How many logical pixels the ring extends out from the windows.
         width 4
@@ -268,14 +271,15 @@ layout {
     border {
         // The settings are the same as for the focus ring.
         // If you enable the border, you probably want to disable the focus ring.
-        off
+        // The frame's rule: Theme.border (color8) on every window.
+        on
 
-        width 4
-        active-color "#ffc87f"
-        inactive-color "#505050"
+        width 1
+        active-color "#444b6a"
+        inactive-color "#444b6a"
 
-        // Color of the border around windows that request your attention.
-        urgent-color "#9b0000"
+        // Color of the border around windows that request your attention (Theme.danger).
+        urgent-color "#f7768e"
 
         // Gradients can use a few different interpolation color spaces.
         // For example, this is a pastel rainbow gradient via in="oklch longer hue".
@@ -283,6 +287,19 @@ layout {
         // active-gradient from="#e5989b" to="#ffb4a2" angle=45 relative-to="workspace-view" in="oklch longer hue"
 
         // inactive-gradient from="#505050" to="#808080" angle=45 relative-to="workspace-view"
+    }
+
+    // [niri fork] The frame's corner brackets (┌ ┐ └ ┘) on the focused window: Theme.highlight
+    // (color4) at 90 %, 7 px arms, 2 px thick. They sweep half a lap clockwise when a window
+    // opens or gains focus, and anticlockwise (fading with it) when the focused window closes.
+    // Same timing as the shell's Frame sweep (Theme.morphDuration + 350).
+    corner-brackets {
+        on
+        color "#8698dfe6"
+        length 7
+        width 2
+        sweep-duration-ms 750
+        sweep-reach 0.3
     }
 
     // You can enable drop shadows for windows.
