@@ -290,13 +290,14 @@ layout {
     }
 
     // [niri fork] The frame's corner brackets (┌ ┐ └ ┘) on the focused window: Theme.highlight
-    // (color4) at 90 %, 7 px arms, 2 px thick. They sweep half a lap clockwise when a window
-    // opens or gains focus, and anticlockwise (fading with it) when the focused window closes.
+    // (color4) at 90 %, 14 px arms (the shell uses 7), 2 px thick. They sweep half a lap
+    // clockwise when a window opens or gains focus, and anticlockwise (fading with it) when the
+    // focused window closes.
     // Same timing as the shell's Frame sweep (Theme.morphDuration + 350).
     corner-brackets {
         on
         color "#8698dfe6"
-        length 7
+        length 14
         width 2
         sweep-duration-ms 750
         sweep-reach 0.3
