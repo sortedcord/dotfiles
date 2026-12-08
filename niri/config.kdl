@@ -345,6 +345,8 @@ spawn-at-startup "quickshell" "--no-duplicate"
 
 // Crystallize live wallpaper (starts in Lock mode beneath a boot lock).
 spawn-at-startup "/home/sortedcord/.config/niri/scripts/start-wallpaper"
+// Pause Crystallize while the system is busy, and on the laptop panel at zero brightness.
+spawn-at-startup "/home/sortedcord/Projects/niri-wallpaper-renderer/wallpaper-governor"
 // Take over the boot lock when greetd's locked auto-login started this session.
 // Does nothing for sessions started from the greeter.
 spawn-at-startup "/usr/local/bin/wedgewood-lock" "--startup"
@@ -448,11 +450,14 @@ layer-rule {
     place-within-backdrop true
 }
 
-// Keep Crystallize animating beneath the lock screen (Wedgewood Niri fork).
+// Keep Crystallize animating beneath the lock screen (Wedgewood Niri fork), and send it no
+// frames while nothing of it is visible (e.g. behind a fullscreen or opaque maximized
+// window), so it stops rendering until shown.
 layer-rule {
     match namespace="^niri-wallpaper-renderer$" layer="background"
 
     show-under-lock-screen true
+    idle-when-hidden true
 }
 
 include "keybinds/applications.kdl"
