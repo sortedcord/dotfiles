@@ -7,11 +7,10 @@ Which fonts this setup uses, where they're referenced, and how emoji fallback wo
 | Font | Used by | Notes |
 | --- | --- | --- |
 | FiraCode Nerd Font Mono | Kitty (`kitty/kitty.conf`) | Terminal font, 14pt. Includes Nerd Font icons. |
-| FiraCode Nerd Font | Quickshell (`quickshell/core/Theme.qml`, `fontFamily`) | Shell UI font. Proportional variant, not the Mono one. |
-| Noto Sans | Mako (`mako/config`) | Notification font, 11pt. |
+| Departure Mono | Quickshell (`quickshell/core/Theme.qml`, `fontFamily`) | Shell UI font, notifications included (Quickshell is the notification server). A pixel font: sizes snap to its grid via `Theme.pt()`. |
 | monospace | Zellij web client (`zellij/config.kdl`, `web_client`) | Generic alias, not a specific font. Only used when the web client is enabled. |
 
-Install FiraCode Nerd Font from the Arch repos or the Nerd Fonts project. Noto Sans comes from `noto-fonts`.
+Install FiraCode Nerd Font from the Arch repos or the Nerd Fonts project. Departure Mono is installed in `~/.local/share/fonts`.
 
 ## Kitty details
 

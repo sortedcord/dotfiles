@@ -14,7 +14,6 @@ TARGET="${TARGET:-$HOME/.config}"
 
 ITEMS=(
   kitty
-  mako
   niri
   yazi
   zellij

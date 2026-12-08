@@ -1,6 +1,6 @@
 # dotfiles
 
-My personal configs for Arch Linux: niri, kitty, mako, yazi, zellij, Neovim, quickshell, Helide browser flags, `mimeapps.list`, and `user-dirs.dirs`.
+My personal configs for Arch Linux: niri, kitty, yazi, zellij, Neovim, quickshell, Helide browser flags, `mimeapps.list`, and `user-dirs.dirs`.
 
 ## Related projects
 
@@ -45,7 +45,7 @@ cd ~/Projects/dotfiles
 
 The script symlinks each item into `~/.config`:
 
-- `kitty`, `mako`, `niri`, `yazi`, `zellij`, `nvim`, `quickshell`
+- `kitty`, `niri`, `yazi`, `zellij`, `nvim`, `quickshell`
 - `helide-browser-flags.conf`, `mimeapps.list`, `user-dirs.dirs`
 
 It also installs the Wedgewood GTK theme in `gtk-theme-wedgewood/` (linked to `~/.local/share/themes/Wedgewood`) and the Wedgewood qBittorrent theme in `qbittorrent-theme-wedgewood/`. Your previous GTK settings and CSS are backed up to `~/.config/gtk-theme-backup-<timestamp>`. Re-running the script skips these steps if the themes are already active. They are skipped entirely when `TARGET` is set.
